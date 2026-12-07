@@ -97,6 +97,12 @@ namespace LeaderboardCore.Models.UI.ViewControllers
                 __isLoaded = value;
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(isLoaded)));
                 PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(nameof(isLoading)));
+
+                // ScoreSaber 3.x builds its panel on this class; feed INotifyLeaderboardLoad from it
+                if (HarmonyPatches.ScoreSaberTypes.IsFromScoreSaber(this))
+                {
+                    HarmonyPatches.PanelView_SetIsLoaded.Raise(value);
+                }
             }
         }
 

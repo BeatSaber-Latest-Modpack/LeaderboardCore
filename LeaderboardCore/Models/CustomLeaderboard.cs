@@ -78,6 +78,12 @@ namespace LeaderboardCore.Models
                 leaderboardViewController.__Activate(false, false);
                 leaderboardViewController.transform.SetParent(platformLeaderboardViewController.transform);
             }
+
+            // ScoreSaber 3.x registers itself as a custom leaderboard; feed INotifyScoreSaberActivate from it
+            if (HarmonyPatches.ScoreSaberTypes.IsFromScoreSaber(this))
+            {
+                HarmonyPatches.PanelView_Show.Raise();
+            }
         }
 
         private IEnumerator WaitForScreen(FloatingScreen panelScreen, Vector3 leaderboardPosition,

@@ -78,15 +78,19 @@ namespace LeaderboardCore
         /// </summary>
         private static void ApplyHarmonyPatches()
         {
-            try
+            Log?.Debug("Applying Harmony patches.");
+            // Patch each class separately so one failure doesn't stop the rest (PatchAll aborts on the first error)
+            foreach (var type in HarmonyLib.AccessTools.GetTypesFromAssembly(Assembly.GetExecutingAssembly()))
             {
-                Log?.Debug("Applying Harmony patches.");
-                harmony.PatchAll(Assembly.GetExecutingAssembly());
-            }
-            catch (Exception ex)
-            {
-                Log?.Error("Error applying Harmony patches: " + ex.Message);
-                Log?.Debug(ex);
+                try
+                {
+                    harmony.CreateClassProcessor(type).Patch();
+                }
+                catch (Exception ex)
+                {
+                    Log?.Error($"Error applying Harmony patch {type.Name}: " + ex.Message);
+                    Log?.Debug(ex);
+                }
             }
         }
 

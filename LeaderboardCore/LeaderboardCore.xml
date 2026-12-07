@@ -4,6 +4,32 @@
         <name>LeaderboardCore</name>
     </assembly>
     <members>
+        <member name="T:LeaderboardCore.HarmonyPatches.PanelView_SetIsLoaded">
+            <summary>
+            Legacy ScoreSaber (pre-3.x) only. ScoreSaber 3.x's panel inherits
+            <see cref="P:LeaderboardCore.Models.UI.ViewControllers.BasicPanelViewController.isLoaded"/>, whose setter raises
+            <see cref="E:LeaderboardCore.HarmonyPatches.PanelView_SetIsLoaded.IsLoadedChanged"/> directly.
+            </summary>
+        </member>
+        <member name="T:LeaderboardCore.HarmonyPatches.PanelView_SetPrompt">
+            <summary>
+            Detects ScoreSaber's "Score uploaded" prompt. Targets ScoreSaber 3.x's
+            <c>PanelView.SetPrompt(string, bool, float)</c>, falling back to the legacy panel.
+            </summary>
+        </member>
+        <member name="T:LeaderboardCore.HarmonyPatches.PanelView_Show">
+            <summary>
+            Legacy ScoreSaber (pre-3.x) only. On ScoreSaber 3.x, <see cref="M:LeaderboardCore.Models.CustomLeaderboard.Show(BeatSaberMarkupLanguage.FloatingScreen.FloatingScreen,UnityEngine.Vector3,PlatformLeaderboardViewController)"/>
+            raises <see cref="E:LeaderboardCore.HarmonyPatches.PanelView_Show.ViewActivated"/> when ScoreSaber's own custom leaderboard is shown.
+            </summary>
+        </member>
+        <member name="T:LeaderboardCore.HarmonyPatches.ScoreSaberTypes">
+            <summary>
+            Resolves ScoreSaber types across versions. ScoreSaber 3.x moved its panel to
+            <see cref="F:LeaderboardCore.HarmonyPatches.ScoreSaberTypes.PanelViewName"/> and built it on LeaderboardCore's own panel base class,
+            and registers itself as a regular <see cref="T:LeaderboardCore.Models.CustomLeaderboard"/>.
+            </summary>
+        </member>
         <member name="T:LeaderboardCore.Interfaces.INotifyLeaderboardLoad">
             <summary>
             Implement this interface to be notified of ScoreSaber's leaderboard getting loaded/failing to load.

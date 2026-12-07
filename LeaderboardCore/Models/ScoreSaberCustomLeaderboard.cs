@@ -21,16 +21,24 @@ namespace LeaderboardCore.Models
         {
             hiddenPosition = new Vector3(-999, -999, -999);
 
+            // These only exist on legacy ScoreSaber. ScoreSaber 3.x is a regular custom leaderboard
+            // that LeaderboardCore shows/hides itself, so there is nothing to move out of the way.
             if (ssLeaderboardElementsTransform == null)
             {
                 ssLeaderboardElementsTransform = platformLeaderboardViewController.transform.Find("ScoreSaberLeaderboardElements");
-                ssLeaderboardElementsPosition = ssLeaderboardElementsTransform.localPosition;
+                if (ssLeaderboardElementsTransform != null)
+                {
+                    ssLeaderboardElementsPosition = ssLeaderboardElementsTransform.localPosition;
+                }
             }
 
             if (ssPanelScreenTransform == null)
             {
                 ssPanelScreenTransform = platformLeaderboardViewController.transform.Find("ScoreSaberPanelScreen");
-                ssPanelScreenPosition = ssPanelScreenTransform.localPosition;
+                if (ssPanelScreenTransform != null)
+                {
+                    ssPanelScreenPosition = ssPanelScreenTransform.localPosition;
+                }
             }
         }
 
